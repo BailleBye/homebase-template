@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ▼ À CHANGER : le titre de ton projet -->
+<title>Nouveau projet</title>
+<meta name="description" content="">
+
+<meta name="theme-color" content="#15181b">
+
+<!-- Installation iOS (Add to Home Screen) -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- ▼ À CHANGER : le nom affiché sous l'icône -->
+<meta name="apple-mobile-web-app-title" content="Projet">
+<link rel="apple-touch-icon" href="icon-180.png">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+
+<style>
+  /* ─────────────────────────────────────────────
+     Tokens — ton système de couleurs, partagé sur
+     tous tes projets. Modifie ici pour réajuster.
+     ───────────────────────────────────────────── */
+  :root {
+    --bg: #15181b;
+    --surface: #1d2228;
+    --border: #2c343b;
+    --text: #e7eaed;
+    --muted: #8a949e;
+    --accent: #aab464;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100svh;
+    padding:
+      calc(env(safe-area-inset-top) + 22px)
+      calc(env(safe-area-inset-right) + 18px)
+      calc(env(safe-area-inset-bottom) + 18px)
+      calc(env(safe-area-inset-left) + 18px);
+  }
+
+  .wrap { max-width: 540px; margin: 0 auto; }
+
+  .head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+  }
+  .title { font-size: 20px; font-weight: 600; }
+  .tag {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+
+  /* ───── Bloc de démarrage : supprime-le quand tu commences ───── */
+  .starter {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 18px 6px;
+  }
+  .starter h2 { margin: 0 0 12px; font-size: 15px; }
+  .starter ol { margin: 0; padding-left: 20px; }
+  .starter li { margin-bottom: 10px; line-height: 1.5; font-size: 14px; color: var(--muted); }
+  .starter li b { color: var(--text); font-weight: 600; }
+  .starter code {
+    font-family: var(--mono); font-size: 12px;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 5px;
+    padding: 1px 6px; color: var(--text);
+  }
+  .starter .hint {
+    border-top: 1px solid var(--border);
+    margin-top: 6px; padding: 12px 0;
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <!-- ▼ À CHANGER : nom du projet -->
+    <span class="title">Nouveau projet</span>
+    <span class="tag">starter</span>
+  </header>
+
+  <main>
+    <!-- ▼ Remplace tout ce bloc par ton app. C'est juste un pense-bête. -->
+    <section class="starter">
+      <h2>PWA prête. À faire avant de coder :</h2>
+      <ol>
+        <li>Dans <code>manifest.json</code> : change <b>name</b> et <b>short_name</b>.</li>
+        <li>Remplace les icônes <code>icon-*.png</code> (garde les mêmes noms/tailles).</li>
+        <li>Dans <code>index.html</code> : le <b>&lt;title&gt;</b>, le <b>apple-mobile-web-app-title</b>, et ce contenu.</li>
+        <li>Pour l'avoir dans <b>HomeBase</b> : ajoute le topic <code>homebase</code> au repo, et garde <code>index.html</code> à la racine.</li>
+      </ol>
+      <p class="hint">Et à chaque déploiement : bumpe <code>CACHE</code> dans <code>sw.js</code>.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+  // Service worker : offline + installable. Voir sw.js.
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
