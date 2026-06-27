@@ -22,11 +22,14 @@ const SHELL = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then(c => c.addAll(SHELL))
-      .then(() => self.skipWaiting())   // la nouvelle version s'active sans attendre
-  );
+  // pas de skipWaiting auto : la nouvelle version attend que l'utilisateur valide
+  // (la page affiche une barre « mettre à jour »).
+  event.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)));
+});
+
+// la page demande l'activation immédiate (bouton « mettre à jour »)
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {

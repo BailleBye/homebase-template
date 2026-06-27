@@ -30,6 +30,9 @@
 Incrémente `CACHE` dans `sw.js` (`projet-v1` → `projet-v2`…). Sans ça, les appareils
 servent l'ancienne version depuis le cache du service worker — le piège classique des PWA.
 
+Une fois `CACHE` bumpé, l'app affiche automatiquement une barre « mettre à jour » (mise à
+jour contrôlée, déjà câblée) : l'utilisateur choisit quand recharger.
+
 ## Fichiers
 
 ```
